@@ -1,3 +1,19 @@
+# odbc 1.4.2.5 (exploratory-io fork)
+
+## Fix
+
+- `configure`'s CXX11/CXX1X-based compiler detection is defunct under
+  R 4.6 (`R CMD config CXX11`/`CXX1X` error instead of returning a
+  compiler path, since R 4.6 removed those config vars), breaking the
+  build entirely on Mac/Linux (`./configure: line 70: ERROR:: command
+  not found`, masked as an ANTICONF unixodbc-not-found error). Replaced
+  with `R CMD config CXX`, available since R 3.3. Windows uses a
+  separate `configure.win` that never referenced CXX11/CXX1X and is
+  unaffected. This is the same class of fix already applied to the
+  ARM Mac build (informally versioned 1.4.2.4, never pushed as a
+  tracked commit/tag) -- this release supersedes that with a proper,
+  tagged fix covering Intel Mac too. exploratory-io/tam#36712.
+
 # odbc 1.4.2
 
 * `dbAppendTable()` Improve performance by checking existence once (#691).

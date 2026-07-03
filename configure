@@ -53,11 +53,10 @@ else
 fi
 
 # Find compiler
-if "${R_HOME}"/bin/R CMD config CXX11 > /dev/null; then
-  CXX11="`"${R_HOME}"/bin/R CMD config CXX11` -E"
-else
-  CXX11="`"${R_HOME}"/bin/R CMD config CXX1X` -E"
-fi
+# CXX11/CXX1X are defunct in R 4.6 (R CMD config CXX11 errors instead of
+# returning a compiler path); CXX is the modern replacement and has been
+# available since R 3.3 (this fork already requires a much newer R). tam#36712.
+CXX11="`"${R_HOME}"/bin/R CMD config CXX` -E"
 
 CXXFLAGS=`"${R_HOME}"/bin/R CMD config CXXFLAGS`
 CPPFLAGS=`"${R_HOME}"/bin/R CMD config CPPFLAGS`
